@@ -1,0 +1,14 @@
+# Private CV sources. Keep only the public example tracked.
+/src/*
+!/src/cv_dummy.md
+
+# Generated PDFs.
+/output/*
+
+# Local/private state and assets.
+/.template/staged.csv
+/.template/foto.jpg
+/.template/*.kra
+/.template/*~
+
+.DS_Store

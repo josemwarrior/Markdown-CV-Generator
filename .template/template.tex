@@ -1,0 +1,130 @@
+% ============================================================
+%  template.tex  —  CV moderno con foto y color
+%  Uso: pandoc cv.md -o cv.pdf --template=template.tex --pdf-engine=tectonic
+% ============================================================
+
+\documentclass[11pt, a4paper]{article}
+
+% ── Paquetes ──────────────────────────────────────────────
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{enumitem}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{titlesec}
+\usepackage{textcase}
+
+% ── Recursos gráficos ─────────────────────────────────────
+\graphicspath{{.template/}}
+
+% ── Geometría ─────────────────────────────────────────────
+\geometry{
+  top=1.5cm, bottom=1.5cm,
+  left=1.8cm, right=1.8cm
+}
+
+% ── Colores ───────────────────────────────────────────────
+\definecolor{accent}{HTML}{1A6B9A}
+\definecolor{accentdark}{HTML}{0F4A6E}
+\definecolor{rule}{HTML}{CBD9E6}
+\definecolor{textgray}{HTML}{555555}
+
+% ── Hipervínculos ─────────────────────────────────────────
+\hypersetup{
+  colorlinks=true,
+  urlcolor=accent,
+  linkcolor=accent
+}
+
+% ── Fuentes sans-serif ────────────────────────────────────
+\renewcommand{\familydefault}{\sfdefault}
+
+% ── Sin numeración de páginas ni secciones ────────────────
+\pagestyle{empty}
+\setcounter{secnumdepth}{0}
+
+% ── Secciones ## ──────────────────────────────────────────
+\titleformat{\section}
+  {\LARGE\bfseries\color{accentdark}}
+  {}{0em}{\MakeTextUppercase}
+  [\vspace{2pt}\color{rule}\hrule\vspace{8pt}]
+
+% ── Subsecciones ### ──────────────────────────────────────
+\titleformat{\subsection}
+  {\large\bfseries\color{accentdark}}
+  {}{0em}{}
+
+\titlespacing{\section}{0pt}{20pt}{6pt}
+\titlespacing{\subsection}{0pt}{14pt}{4pt}
+
+% ── Listas ────────────────────────────────────────────────
+\setlist[itemize]{
+  leftmargin=1.2em,
+  topsep=2pt,
+  itemsep=2pt,
+  parsep=0pt,
+  label={\color{accent}\textbullet}
+}
+
+% ── Iconos imagen + texto ─────────────────────────────────
+\newcommand{\imgicon}[1]{%
+  \raisebox{-2pt}{\includegraphics[width=14pt,height=14pt]{#1}}%
+}
+\newcommand{\icontxt}[2]{{\color{accent}#1}\,{\color{textgray}#2}}
+\newcommand{\imgtxt}[2]{\imgicon{#1}\,{\color{textgray}#2}}
+
+% ── Foto circular ─────────────────────────────────────────
+\newcommand{\profilephoto}[1]{%
+  \begin{tikzpicture}
+    \clip (0,0) circle (1.4cm);
+    \node at (0,0) {%
+      \includegraphics[width=2.8cm,height=2.8cm,keepaspectratio=false]{#1}};
+    \draw[accent, line width=2pt] (0,0) circle (1.4cm);
+  \end{tikzpicture}%
+}
+
+% ── Flecha fechas
+\newcommand{\arrow}{\textrightarrow}
+
+% ── pandoc: lista compacta ────────────────────────────────
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}}
+
+% ============================================================
+%  DOCUMENTO
+% ============================================================
+\begin{document}
+
+% ── CABECERA ──────────────────────────────────────────────
+\noindent
+\begin{minipage}[c]{0.17\textwidth}
+  \centering
+  $if(photo)$\profilephoto{$photo$}$endif$
+\end{minipage}%
+\hspace{0.025\textwidth}%
+\begin{minipage}[c]{0.80\textwidth}
+  {\Huge\bfseries\color{accentdark} $name$}\\[4pt]
+  {\large\color{accent} $title$}\\[8pt]
+  $if(email)$\imgtxt{mail.png}{\href{mailto:$email$}{$email$}}\enspace$endif$
+  $if(phone)$\imgtxt{phone.png}{$phone$}\enspace$endif$
+  $if(location)$\icontxt{\textendash}{$location$}$endif$\\[3pt]
+  $if(linkedin)$\icontxt{in}{\href{https://$linkedin$}{$linkedin$}}\enspace$endif$
+  $if(github)$\icontxt{gh}{\href{https://$github$}{$github$}}$endif$
+\end{minipage}
+
+\vspace{8pt}
+{\color{rule}\hrule}
+\vspace{10pt}
+
+% ── CUERPO ────────────────────────────────────────────────
+$body$
+
+\end{document}
