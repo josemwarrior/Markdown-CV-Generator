@@ -6,8 +6,7 @@
 \documentclass[11pt, a4paper]{article}
 
 % ── Paquetes ──────────────────────────────────────────────
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
+\usepackage{fontspec}
 \usepackage{geometry}
 \usepackage{xcolor}
 \usepackage{hyperref}
@@ -16,7 +15,6 @@
 \usepackage{enumitem}
 \usepackage{longtable}
 \usepackage{booktabs}
-\usepackage{lmodern}
 \usepackage{microtype}
 \usepackage{parskip}
 \usepackage{titlesec}
@@ -116,8 +114,8 @@
   $if(email)$\imgtxt{mail.png}{\href{mailto:$email$}{$email$}}\enspace$endif$
   $if(phone)$\imgtxt{phone.png}{$phone$}\enspace$endif$
   $if(location)$\icontxt{\textendash}{$location$}$endif$\\[3pt]
-  $if(linkedin)$\icontxt{in}{\href{https://$linkedin$}{$linkedin$}}\enspace$endif$
-  $if(github)$\icontxt{gh}{\href{https://$github$}{$github$}}$endif$
+  $if(linkedin)$\imgtxt{linkedin.png}{\href{$linkedin$}{LinkedIn}}\enspace$endif$
+  $if(github)$\imgtxt{github.png}{\href{$github$}{GitHub}}$endif$
 \end{minipage}
 
 \vspace{8pt}
